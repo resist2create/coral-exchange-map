@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Coral Exchange — Journey Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --surface2: #f0efe9;
+    --border: rgba(0,0,0,0.10);
+    --border-strong: rgba(0,0,0,0.18);
+    --text: #1a1a18;
+    --text-muted: #6b6b66;
+    --text-faint: #9b9b96;
+
+    --teal: #0f7c5c;
+    --teal-light: #d6f0e8;
+    --teal-mid: #1d9e75;
+    --blue: #1a5fa8;
+    --blue-light: #ddeeff;
+    --blue-mid: #2e7cd4;
+    --amber: #8a5200;
+    --amber-light: #fff0d0;
+    --amber-mid: #c47f00;
+    --green: #3a6b10;
+    --green-light: #e6f3d6;
+    --green-mid: #5c9e1c;
+    --coral: #8c3a1a;
+    --coral-light: #fce8df;
+    --coral-mid: #c4541c;
+    --purple: #4a3298;
+    --purple-light: #eeebff;
+    --purple-mid: #6b52c8;
+    --gray: #4a4a46;
+    --gray-light: #ebebе6;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 40px 24px;
+    min-height: 100vh;
+  }
+
+  .page-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  header {
+    margin-bottom: 40px;
+  }
+
+  header h1 {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .accent {
+    display: inline-block;
+    width: 32px;
+    height: 3px;
+    background: var(--teal-mid);
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+
+  /* ── FLOW SECTION ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 12px;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 32px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    color: var(--text-faint);
+    font-size: 18px;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .stage-card {
+    flex: 1;
+    min-width: 130px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 14px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    position: relative;
+  }
+
+  .stage-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  }
+
+  .stage-card.active {
+    border-color: var(--active-border, #1d9e75);
+    box-shadow: 0 0 0 3px var(--active-glow, rgba(29,158,117,0.12));
+  }
+
+  .stage-num {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-faint);
+    margin-bottom: 8px;
+  }
+
+  .stage-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .stage-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .stage-card.c-blue { --active-border: var(--blue-mid); --active-glow: rgba(46,124,212,0.12); }
+  .stage-card.c-blue .stage-title { color: var(--blue); }
+  .stage-card.c-blue.active { background: var(--blue-light); }
+
+  .stage-card.c-teal { --active-border: var(--teal-mid); --active-glow: rgba(29,158,117,0.12); }
+  .stage-card.c-teal .stage-title { color: var(--teal); }
+  .stage-card.c-teal.active { background: var(--teal-light); }
+
+  .stage-card.c-green { --active-border: var(--green-mid); --active-glow: rgba(92,158,28,0.12); }
+  .stage-card.c-green .stage-title { color: var(--green); }
+  .stage-card.c-green.active { background: var(--green-light); }
+
+  .stage-card.c-amber { --active-border: var(--amber-mid); --active-glow: rgba(196,127,0,0.12); }
+  .stage-card.c-amber .stage-title { color: var(--amber); }
+  .stage-card.c-amber.active { background: var(--amber-light); }
+
+  .stage-card.c-coral { --active-border: var(--coral-mid); --active-glow: rgba(196,84,28,0.12); }
+  .stage-card.c-coral .stage-title { color: var(--coral); }
+  .stage-card.c-coral.active { background: var(--coral-light); }
+
+  .stage-card.c-purple { --active-border: var(--purple-mid); --active-glow: rgba(107,82,200,0.12); }
+  .stage-card.c-purple .stage-title { color: var(--purple); }
+  .stage-card.c-purple.active { background: var(--purple-light); }
+
+  .stage-card.c-gray { --active-border: #888; --active-glow: rgba(100,100,100,0.10); }
+  .stage-card.c-gray .stage-title { color: var(--gray); }
+  .stage-card.c-gray.active { background: #f0f0eb; }
+
+  /* ── GRID SECTIONS ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-5 { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ── PILL CARDS (co-benefits) ── */
+  .pill-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .pill-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .pill-card.active {
+    border-color: var(--active-border, #1d9e75);
+    background: var(--active-bg, var(--teal-light));
+  }
+
+  /* ── DETAIL PANEL ── */
+  #detail-panel {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    display: none;
+    animation: slideIn 0.2s ease;
+  }
+
+  #detail-panel.visible { display: block; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .detail-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .detail-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--text-muted);
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .detail-close:hover { background: var(--surface2); }
+
+  .detail-items { list-style: none; }
+
+  .detail-items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 14px;
+    line-height: 1.55;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-items li:last-child { border-bottom: none; }
+
+  .detail-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  /* ── TIMELINE BAR ── */
+  .timeline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 32px;
+  }
+
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .timeline-row:last-child { margin-bottom: 0; }
+
+  .timeline-label {
+    font-size: 13px;
+    font-weight: 500;
+    width: 150px;
+    flex-shrink: 0;
+  }
+
+  .timeline-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .timeline-bar {
+    height: 100%;
+    border-radius: 99px;
+    background: var(--bar-color, var(--teal-mid));
+  }
+
+  .timeline-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    width: 100px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 0 28px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    font-size: 12px;
+    color: var(--text-faint);
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <header>
+    <div class="accent"></div>
+    <h1>The Coral Exchange</h1>
+    <p>Interactive journey map — click any element to explore the detail behind it</p>
+  </header>
+
+  <!-- DETAIL PANEL -->
+  <div id="detail-panel">
+    <div class="detail-header">
+      <div class="detail-title" id="dp-title"></div>
+      <button class="detail-close" onclick="closePanel()">×</button>
+    </div>
+    <ul class="detail-items" id="dp-items"></ul>
+  </div>
+
+  <!-- WATER FLOW -->
+  <div class="section-label">Water journey — 5 stages</div>
+  <div class="flow-row">
+    <div class="stage-card c-blue" id="s1" onclick="show(1)">
+      <div class="stage-num">01</div>
+      <div class="stage-title">Seawater in</div>
+      <div class="stage-sub">Ocean intake</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="stage-card c-teal" id="s2" onclick="show(2)">
+      <div class="stage-num">02</div>
+      <div class="stage-title">Alkalinity pool</div>
+      <div class="stage-sub">Limestone + acid waste</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="stage-card c-green" id="s3" onclick="show(3)">
+      <div class="stage-num">03</div>
+      <div class="stage-title">Seaweed pool</div>
+      <div class="stage-sub">Gracilaria grows</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="stage-card c-amber" id="s4" onclick="show(4)">
+      <div class="stage-num">04</div>
+      <div class="stage-title">Harvest &amp; process</div>
+      <div class="stage-sub">Agar + biochar</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="stage-card c-blue" id="s5" onclick="show(5)">
+      <div class="stage-num">05</div>
+      <div class="stage-title">Ocean release</div>
+      <div class="stage-sub">Alkalinity export</div>
+    </div>
+  </div>
+
+  <!-- REVENUE -->
+  <div class="section-label">Revenue streams</div>
+  <div class="grid-2" style="max-width:480px">
+    <div class="stage-card c-amber" id="r1" onclick="show(6)">
+      <div class="stage-title">Agar-agar</div>
+      <div class="stage-sub">Food, pharma, cosmetic markets. Revenue from day one.</div>
+    </div>
+    <div class="stage-card c-green" id="r2" onclick="show(7)">
+      <div class="stage-title">Biochar</div>
+      <div class="stage-sub">Agricultural amendment. Product sales + carbon credits.</div>
+    </div>
+  </div>
+
+  <!-- CARBON CREDITS -->
+  <div class="section-label">Carbon credit pathways</div>
+  <div class="grid-2" style="max-width:480px">
+    <div class="stage-card c-green" id="c1" onclick="show(8)">
+      <div class="stage-title">Biochar credits</div>
+      <div class="stage-sub">Methodology ready today. Target: 1–2 years to first credits.</div>
+    </div>
+    <div class="stage-card c-blue" id="c2" onclick="show(9)">
+      <div class="stage-title">OAE credits</div>
+      <div class="stage-sub">Methodology emerging. Target: 4–7 years. Start data collection now.</div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section-label">Revenue timeline</div>
+  <div class="timeline">
+    <div class="timeline-row">
+      <div class="timeline-label">Agar sales</div>
+      <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:100%;--bar-color:#c47f00"></div></div>
+      <div class="timeline-note">Day one</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-label">Biochar product</div>
+      <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:90%;--bar-color:#5c9e1c"></div></div>
+      <div class="timeline-note">Early stage</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-label">Biochar credits</div>
+      <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:50%;--bar-color:#3a6b10"></div></div>
+      <div class="timeline-note">1–2 years</div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-label">OAE credits</div>
+      <div class="timeline-bar-wrap"><div class="timeline-bar" style="width:20%;--bar-color:#1a5fa8"></div></div>
+      <div class="timeline-note">4–7 years</div>
+    </div>
+  </div>
+
+  <!-- CO-BENEFITS -->
+  <div class="section-label">Co-benefits</div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px">
+    <div class="pill-card" id="b1" style="--active-border:var(--teal-mid);--active-bg:var(--teal-light)" onclick="show(10)">
+      <span>🐚</span> Biodiversity
+    </div>
+    <div class="pill-card" id="b2" style="--active-border:var(--coral-mid);--active-bg:var(--coral-light)" onclick="show(11)">
+      <span>👷</span> Local jobs
+    </div>
+    <div class="pill-card" id="b3" style="--active-border:var(--purple-mid);--active-bg:var(--purple-light)" onclick="show(12)">
+      <span>🌱</span> Farmer training
+    </div>
+    <div class="pill-card" id="b4" style="--active-border:var(--teal-mid);--active-bg:var(--teal-light)" onclick="show(13)">
+      <span>🪸</span> Reef recovery
+    </div>
+    <div class="pill-card" id="b5" style="--active-border:var(--coral-mid);--active-bg:var(--coral-light)" onclick="show(14)">
+      <span>♻️</span> Waste streams
+    </div>
+  </div>
+
+  <!-- ADDITIONALITY -->
+  <div class="section-label">Additionality — why the credits are valid</div>
+  <div class="grid-3">
+    <div class="stage-card c-gray" id="a1" onclick="show(15)">
+      <div class="stage-title">Agar</div>
+      <div class="stage-sub">Commercial — no credits needed or claimed</div>
+    </div>
+    <div class="stage-card c-green" id="a2" onclick="show(16)">
+      <div class="stage-title">Biochar credits</div>
+      <div class="stage-sub">Credits fund the permanence decision</div>
+    </div>
+    <div class="stage-card c-blue" id="a3" onclick="show(17)">
+      <div class="stage-title">OAE credits</div>
+      <div class="stage-sub">Only exists because of carbon revenue</div>
+    </div>
+  </div>
+
+  <footer>The Coral Exchange — internal working document</footer>
+
+</div>
+
+<script>
+const data = {
+  1: { title: "Stage 1 — Seawater in", color: "#1a5fa8", items: [
+    "Seawater is drawn in from the ocean near the salina (decommissioned saltpan)",
+    "Starting point for the entire process — the water carries the alkalinity through the system",
+    "Baseline pH and alkalinity are measured at intake — essential for MRV records",
+    "No treatment at this stage"
+  ]},
+  2: { title: "Stage 2 — Alkalinity pool", color: "#0f7c5c", items: [
+    "Limestone (CaCO₃) dissolved using acidic waste — fruit processing residues and shellfish byproducts",
+    "Releases calcium (Ca²⁺) and bicarbonate (HCO₃⁻) ions into the water",
+    "Raises pH and adds a chemical buffer — stable, less acidic conditions for seaweed growth",
+    "Loads water with alkalinity capacity — stored potential for ocean CO₂ drawdown",
+    "Mimics natural geological weathering but accelerated — strong scientific precedent",
+    "Some CO₂ may off-gas at this stage and must be accounted for in the carbon balance"
+  ]},
+  3: { title: "Stage 3 — Seaweed pool (Gracilaria)", color: "#3a6b10", items: [
+    "Gracilaria seaweed grows in the alkalinity-enhanced water",
+    "Lower acidity reduces cellular stress → higher agar yield and quality",
+    "Seaweed photosynthesises, drawing CO₂ from the air continuously while growing",
+    "Carbon is only temporarily stored here — it must be locked by the biochar step to count as sequestration",
+    "Gracilaria provides habitat for juvenile fish and invertebrates — a biodiversity co-benefit",
+    "High growth rates mean relatively short cultivation cycles before harvest"
+  ]},
+  4: { title: "Stage 4 — Harvest and process", color: "#8a5200", items: [
+    "Seaweed harvested and washed to remove salt, sand, and epiphytes",
+    "Alkali pre-treatment, then hot water extraction (boiling ~95–100°C) to release agar",
+    "Filtration → gelation → pressing → drying produces commercial agar-agar",
+    "Remaining biomass waste converted to biochar via pyrolysis (low-oxygen heating, 350–700°C)",
+    "Pyrolysis captures syngas as process fuel — closed-loop, reduced net emissions",
+    "Salt content of seaweed needs managing — can affect biochar quality and agricultural suitability",
+    "All energy should be solar-powered to maximise net carbon balance"
+  ]},
+  5: { title: "Stage 5 — Ocean release", color: "#1a5fa8", items: [
+    "Alkalinity-enhanced water returned to the near-shore ocean",
+    "The water does not release stored CO₂ — it releases the ocean's enhanced capacity to absorb CO₂",
+    "CO₂ drawdown from the atmosphere happens progressively over months to years",
+    "This is the OAE carbon removal mechanism — entirely separate from biochar",
+    "Local pH improvement directly supports coral reefs, shellfish and calcifying marine organisms",
+    "At operating scale, open ocean pH is not materially affected — benefits are local and coastal",
+    "Ocean chemistry sensors deployed at discharge point from day one — critical for future credit claims"
+  ]},
+  6: { title: "Revenue — agar-agar", color: "#8a5200", items: [
+    "Premium agar for food, pharmaceutical, and cosmetic markets",
+    "Higher quality than standard market agar due to reduced-acidity growing conditions — a commercial differentiator",
+    "Revenue from day one — no dependency on carbon market development",
+    "Brazil has almost no domestic agar processing infrastructure — vertical integration is a major competitive advantage",
+    "AgarGel in João Pessoa is essentially the only significant domestic processor",
+    "Potential to process biomass from surrounding community growers as a tolling service — additional revenue and co-benefit"
+  ]},
+  7: { title: "Revenue — biochar", color: "#3a6b10", items: [
+    "Biochar sold as agricultural amendment to local farmers",
+    "Improves soil water retention, reduces fertiliser dependency, increases crop productivity",
+    "Seaweed biochar: lower fixed carbon (~20–30%) than wood biochar, but rich in N, P, K",
+    "Blending with local agricultural waste improves carbon content and credit value",
+    "Modular pyrolysis units commercially available at 50–1,000 kg/hr — scalable from day one",
+    "No existing biochar processing infrastructure in Rio Grande do Norte — early mover advantage"
+  ]},
+  8: { title: "Carbon credits — biochar (near-term)", color: "#3a6b10", items: [
+    "Methodology exists today — Puro.earth and equivalent registries",
+    "Credits issued on stable carbon locked in biochar, net of pyrolysis process emissions",
+    "Baseline: agar waste would otherwise be composted or decomposed, releasing carbon",
+    "Additionality: credit revenue makes pyrolysis economically viable — without it, waste would decompose",
+    "Financial model must show pyrolysis is not viable on product sales alone",
+    "Independent lifecycle assessment (LCA) needed before approaching any buyer",
+    "Realistically achievable within 1–2 years of operation — most immediate carbon credit pathway"
+  ]},
+  9: { title: "Carbon credits — OAE (long-term)", color: "#1a5fa8", items: [
+    "No approved OAE methodology exists globally — in active development across multiple bodies",
+    "Strongest additionality argument in the model: no commercial reason to enhance alkalinity except carbon",
+    "Carbon removal is diffuse and slow — measurement requires ocean sensors, modelling and attribution",
+    "Credits cannot be sold before removal event AND before methodology approval",
+    "Pre-purchase agreements with sophisticated buyers (Frontier, Stripe) are the legitimate near-term route",
+    "Start collecting ocean chemistry data at discharge point from day one — longest data records win",
+    "Realistic timeline to first verified credits: 4–7 years",
+    "Bicarbonate in deep ocean is stable for thousands of years — permanence argument is very strong once methodology exists"
+  ]},
+  10: { title: "Co-benefit — biodiversity", color: "#0f7c5c", items: [
+    "Less acidic water released to ocean supports calcifying organisms — corals, oysters, pteropods",
+    "Gracilaria cultivation provides nursery habitat for juvenile fish and invertebrates",
+    "Healthier carbonate chemistry supports the base of the marine food web",
+    "Near-shore reef recovery in Rio Grande do Norte is directly measurable",
+    "Benefits are local and coastal — do not overstate as global ocean pH impact"
+  ]},
+  11: { title: "Co-benefit — local jobs", color: "#8c3a1a", items: [
+    "Operations built on decommissioned salinas — restoring productive use to abandoned land without new habitat conversion",
+    "Direct employment in cultivation, harvesting, processing and logistics",
+    "In communities where traditional fishing livelihoods face increasing pressure",
+    "Supply chain integration with local fruit processors and shellfish operations",
+    "Waste streams that currently have no value become productive inputs with economic worth"
+  ]},
+  12: { title: "Co-benefit — knowledge transfer to farmers", color: "#4a3298", items: [
+    "Biochar production techniques and application practices shared directly with local farming communities",
+    "Improves soil health and reduces fertiliser input costs for participating farmers",
+    "Seaweed cultivation training creates transferable skills in coastal communities",
+    "Opens pathways for community-owned satellite seaweed operations",
+    "Monitoring and data collection shared with research institutions — builds regional scientific capacity"
+  ]},
+  13: { title: "Co-benefit — reef recovery", color: "#0f7c5c", items: [
+    "Returning less acidic water directly supports coral calcification processes",
+    "Higher pH and carbonate saturation supports aragonite and calcite formation",
+    "Critical for corals whose skeletons dissolve in increasingly acidic water",
+    "Measurable and locally significant — strong narrative for ESG and regulatory audiences",
+    "Works at local and coastal scale — do not claim open ocean pH impact at current operating scale"
+  ]},
+  14: { title: "Co-benefit — agricultural waste stream integration", color: "#8c3a1a", items: [
+    "Fruit processing waste and shellfish byproducts are the acid source for limestone dissolution",
+    "Turns zero-value or disposal-cost waste into a productive, revenue-contributing input",
+    "Creates economic relationships with local agricultural and aquaculture businesses",
+    "Reduces overall lifecycle emissions by diverting waste from landfill or decomposition",
+    "Circular economy narrative is compelling to ESG investors and development finance bodies"
+  ]},
+  15: { title: "Additionality — agar (no credits)", color: "#4a4a46", items: [
+    "Agar production is commercially viable on its own — no carbon credits are needed or claimed",
+    "Carbon captured by seaweed during growth is NOT claimed — it would return to atmosphere on decomposition",
+    "The agar revenue is what makes the whole operation financially self-sustaining",
+    "This is actually a strength: carbon activity is genuinely additional to a working commercial operation",
+    "Sophisticated buyers will specifically scrutinise this — keep agar and carbon accounting clearly separated from the outset"
+  ]},
+  16: { title: "Additionality — biochar credits", color: "#3a6b10", items: [
+    "Without credit revenue, agar waste would be composted or decomposed — carbon returns to atmosphere",
+    "The decision to invest in pyrolysis equipment is only economically justified because of credit revenue",
+    "Credits fund the permanence decision, not the agar operation itself",
+    "Financial model must explicitly show pyrolysis is not viable on product sales alone",
+    "This is a clean, auditor-ready additionality argument",
+    "Clean separation between agar revenue (commercial) and biochar credits (additional) is essential documentation"
+  ]},
+  17: { title: "Additionality — OAE credits (strongest argument)", color: "#1a5fa8", items: [
+    "Strongest additionality argument in the entire model — passes every standard test",
+    "There is no commercial reason whatsoever to enhance ocean alkalinity except carbon removal",
+    "Nobody pays you to release alkaline water into the ocean",
+    "The entire OAE activity exists solely because of carbon credit revenue",
+    "This means OAE clears financial, regulatory, and common-practice additionality tests simultaneously",
+    "The challenge is measurement and methodology — not additionality"
+  ]}
+};
+
+let activeId = null;
+let activeEl = null;
+
+function show(id) {
+  const p = data[id];
+  if (!p) return;
+
+  if (activeEl) activeEl.classList.remove('active');
+  activeEl = document.getElementById(
+    id <= 5 ? 's'+id :
+    id === 6 ? 'r1' : id === 7 ? 'r2' :
+    id === 8 ? 'c1' : id === 9 ? 'c2' :
+    id >= 10 && id <= 14 ? 'b'+(id-9) :
+    'a'+(id-14)
+  );
+  if (activeEl) activeEl.classList.add('active');
+
+  document.getElementById('dp-title').textContent = p.title;
+  document.getElementById('dp-title').style.color = p.color;
+
+  const ul = document.getElementById('dp-items');
+  ul.innerHTML = p.items.map(item =>
+    `<li><div class="detail-dot" style="background:${p.color}"></div><span>${item}</span></li>`
+  ).join('');
+
+  const panel = document.getElementById('detail-panel');
+  panel.classList.add('visible');
+  panel.style.borderColor = p.color + '44';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  activeId = id;
+}
+
+function closePanel() {
+  document.getElementById('detail-panel').classList.remove('visible');
+  if (activeEl) activeEl.classList.remove('active');
+  activeEl = null;
+  activeId = null;
+}
+</script>
+</body>
+</html>
